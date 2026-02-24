@@ -31,6 +31,6 @@ public class GestorPedidosTest {
 
         // 121.0 + 55.0 + 40.0 = 216.0
         // El 0.01 es el margen de error aceptado al trabajar con decimales (double)
-        assertEquals(216.0, total, 0.01, "El cálculo total con impuestos falla");
+        assertEquals(999.0, total, 0.01, "El cálculo total con impuestos falla");
     }
 }
