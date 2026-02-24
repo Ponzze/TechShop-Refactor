@@ -1,0 +1,28 @@
+name: Pruebas Automaticas
+
+on:
+  pull_request:
+    branches: [ "develop" ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Configurar Java
+        uses: actions/setup-java@v3
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Descargar JUnit 5
+        run: wget https://repo1.maven.org/maven2/org/junit/platform/junit-platform-console-standalone/1.9.3/junit-platform-console-standalone-1.9.3.jar -O junit.jar
+
+      - name: Compilar Codigo
+        run: |
+          mkdir -p out
+          javac -d out -cp junit.jar src/Refactorizacion/*.java test/Refactorizacion/*.java
+
+      - name: Ejecutar Pruebas
+        run: java -jar junit.jar -cp out --scan-class-path
